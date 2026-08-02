@@ -1,5 +1,6 @@
 import { zValidator } from "@hono/zod-validator"
-import { db, MessageStatus, Mode, Role } from "@karmagent/database"
+import { db } from "@karmagent/database"
+import { MessageStatus, Mode, Role } from "@karmagent/database/enums"
 import { findSupportedChatModel } from "@karmagent/shared"
 import { Hono } from "hono"
 import z from "zod"

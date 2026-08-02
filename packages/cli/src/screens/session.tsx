@@ -84,7 +84,7 @@ export function Session() {
 
     return (
         <SessionShell onSubmit={() => {}} inputDisabled>
-            {session.messages.map(msg => (
+            {session.messages.map((msg: SessionData["messages"][number]) => (
                 <ChatMessage key={msg.id} msg={msg} />
             ))}
         </SessionShell>
