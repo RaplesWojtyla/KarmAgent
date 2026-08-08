@@ -41,7 +41,7 @@ app.onError((err, c) => {
         }, err.status)
     }
 
-    logger.warn("Unhandled server error", {
+    logger.error("Unhandled server error", {
         message: err instanceof Error ? err.message : "Unknown error",
         path: c.req.path,
         method: c.req.method
