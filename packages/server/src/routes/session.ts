@@ -2,6 +2,7 @@ import { zValidator } from "@hono/zod-validator"
 import { db } from "@karmagent/database/client"
 import { MessageStatus, Mode, Role } from "@karmagent/database/enums"
 import { findSupportedChatModel } from "@karmagent/shared"
+import { logger } from "@sentry/bun"
 import { Hono } from "hono"
 import z from "zod"
 
@@ -20,6 +21,11 @@ const createSessionSchema = z.object({
 const createSessionValidator = zValidator(
     "json", createSessionSchema, (res, c) => {
         if (!res.success) {
+            logger.warn("Session creation validation failed", {
+                path: c.req.path,
+                issues: res.error.issues.length
+            })
+
             return c.json({ error: "Invalid request body" }, 400)
         }
     }
@@ -34,6 +40,10 @@ const app = new Hono()
                 title: true,
                 createdAt: true
             }
+        })
+
+        logger.info("Listed sessions", {
+            count: sessions.length
         })
 
         return c.json(sessions)
@@ -51,6 +61,11 @@ const app = new Hono()
         })
 
         if (!session) {
+            logger.warn("Session not found", {
+                sessionId: id,
+                userId: "Mock-user-3123123"
+            })
+
             return c.json({
                 error: "Session not found"
             }, 404)
@@ -77,6 +92,11 @@ const app = new Hono()
             include: {
                 messages: true
             }
+        })
+
+        logger.info("Created session", {
+            sessionId: session.id,
+            title: session.title
         })
 
         return c.json(session, 201)
